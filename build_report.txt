@@ -17,3 +17,32 @@ WORD AUDIO COVERAGE HSK 1: 300/300
 WORD AUDIO COVERAGE HSK 2: 197/197
 WORD AUDIO COVERAGE HSK 3: 493/493
 WORD AUDIO COVERAGE HSK 4: 1180/1180
+
+=== DECKS ADDED (all embedded in HSK 4 Studio.html for file:// and loaded from JSON over HTTP) ===
+PINYIN DECK: 1134 toned syllables (397 base syllables) — Tone 1: 293, Tone 2: 229, Tone 3: 270, Tone 4: 314, Neutral: 28
+PINYIN EXAMPLES: every card has 1–4 example characters/words with pinyin + gloss (4,030 example entries)
+PINYIN AUDIO: 1134/1134 local MP3 keys valid (neutral tone and rare readings read via natural helper words)
+TOP 500 WORDS: 500 words in five 100-word frequency bands (201 single-char cards with common-word examples, 299 multi-char cards with per-character breakdown)
+TOP 500 AUDIO: 500/500 local MP3 keys valid
+CORE CHARACTERS: 1500 characters in four rank groups — 1–300: 300, 301–600: 300, 601–1000: 400, 1001–1500: 500
+CORE CHARACTER EXAMPLES: 1479/1500 have up to 4 common words; 140 show alternate readings actually used in modern words
+CORE CHARACTER AUDIO: 1500/1500 local MP3 keys valid
+AUDIO FILES: 2101 unique TTS texts generated for the three new decks (Microsoft Edge zh-CN-XiaoxiaoNeural, rate -8%); 4271 unique audio keys across all four decks, 4271 valid MP3s, 0 missing, 0 invalid
+MEDIA DIR: 8430 files, 203.6 MB
+DATA INTEGRITY: 0 duplicate ids, 0 empty pinyin, 0 empty definitions, 0 "(definition unavailable)", 0 audio key mismatches
+UI: single-page multi-deck app (HSK 1–4 · Pinyin · Top 500 Words · Core Characters) with deck switcher, per-deck group filters, deck browser, progress bars, flashcards/listening/quiz, detail modal, CSV export
+VERIFIED: node --check OK; embedded decks byte-match source JSON; file:// and HTTP loads OK; 0 console errors; 0 horizontal overflow at 390×844; one-screen fit sampled across 32 cards per deck
+
+
+=== CURRICULUM REDESIGN, SLOW AUDIO & +10 NEW (2026-12-29, supersedes deck details above) ===
+HSK 1-4: UNCHANGED (2,170 words, HSK 1: 300, HSK 2: 197, HSK 3: 493, HSK 4: 1,180; 6,316 media files; data/animations untouched)
+FOUR DECKS ONLY: HSK 1-4 (2,170 words) | Pinyin Sounds (397) | Top 500 Words (500) | Core Characters (1,500)
+PINYIN SOUNDS: 397 base-syllable cards, one per toneless Mandarin sound. All 1,134 toned variants live inside each card as tones[] (tone, label, toned syllable, examples, audio). Groups: b p m f (59), d t n l (88), g k h j q x (98), zh ch sh r (70), z c s (48), y w + vowels (34). Tones per card: 1 tone x57, 2 x80, 3 x134, 4 x115, 5 x11. The original 1,134-entry library is kept as pinyin_chart_data.json (project + newdecks/out).
+TOP 500 WORDS: unchanged (500 words, five 100-word bands)
+CORE CHARACTERS: 1,500 characters regrouped for beginners: First 100 (100), Next 200 (200), 301-600 (300), 601-1000 (400), 1001-1500 (500); only level changed, ranks/definitions/examples/audio untouched
+AUDIO: fast/slow distinction removed (no Slow buttons, no [S] shortcut, no Audio Engine setting). One slow rate (0.8) for every engine. Order: browser Mandarin voice -> online Mandarin TTS (Youdao/Google, skipped offline, 60s cooldown after both fail) -> local MP3 backup (media/ file, then IndexedDB) -> error banner. Settings show browser voice status + selector and playback rate is re-applied after src load / metadata.
++10 NEW: "+10 new" button beside the N counter while studying (plus "+10 more new cards today" on the caught-up screen) raises today's new-card allowance by 10 and pulls the next 10 new cards into the queue; cumulative and repeatable. Stored in stats.daily[YYYY-MM-DD].newExtra so it survives reloads and resets automatically the next day. Hidden when no unseen new cards remain, in Cram mode and in Quiz mode. Settings note added.
+MOBILE: below 640px the card uses natural height and the page scrolls (previously collapsed to 2px under the desktop viewport lock).
+DATA/QA: 397 pinyin + 1,134 tone variants = 1,134 unique toned syllables matching the chart 1:1; 4,271 unique audio keys, 4,271 valid, 0 missing/bad; 8,430 media files; 0 duplicate ids; node --check OK; embedded decks byte-match source JSON.
++10 TESTS: fresh 20 -> +10 -> 30 (29 queued + current) -> +10 -> 40 -> 50 after 12 new studied (38 remaining new = 50-12); caught-up "+10 more" button resumes studying at 30; second +10 mid-session -> 40; partial remainder in 34-card filter adds only remaining 4 then hides; no-op at exhaustion; hidden in Cram and Quiz; persists with newExtra=10 and N:30 after reload on HTTP origin; per-day bucket key resets tomorrow.
+LAYOUT TESTS: 800x606 and 640x606 — all 397 Pinyin cards plus 21-31 samples per other deck, 0 failures, max card bottom 597.2 of 606, 0 left-column scroll, 0 document scroll; 390x844 — no horizontal overflow (scroll width 375 <= 390), card natural height (fronts 441-461px, flipped 677-1,045px), rate row and +10 button visible; 0 console errors on file:// and HTTP.
